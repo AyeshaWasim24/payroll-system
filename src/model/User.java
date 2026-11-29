@@ -15,6 +15,7 @@ public class User {
   
   public String getUsername(){ return userName;}
   public String getRole(){return role;}
+  public String getPassword() { return passWord; }
   public int getEmployeeId(){return employeeId;}
   public boolean checkPassword(String input) {
         return passWord.equals(input);
