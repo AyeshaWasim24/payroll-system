@@ -12,6 +12,7 @@ private Employee employee;
 public EmployeeWindow(Employee employee) {
     initComponents();
     this.employee = employee;
+    setTitle("Payroll Management System - Employee");
     setLocationRelativeTo(null);
     loadProfile();
 }
@@ -20,19 +21,22 @@ private void loadProfile() {
     lblId.setText(String.valueOf(employee.getId()));
     lblName.setText(employee.getName());
     lblType.setText(employee.getType());
-    if (employee instanceof Manager) {
-    Manager m = (Manager) employee;
-    lblBaseSalary.setText(m.getBaseSalary() + " + " + m.getAllowance());
-}
-    else if (employee instanceof FullTimeEmployee) {
-        FullTimeEmployee ft = (FullTimeEmployee) employee;
-        lblBaseSalary.setText(String.valueOf(ft.getBaseSalary()));
-} else if (employee instanceof PartTimeEmployee) {
-    PartTimeEmployee pt = (PartTimeEmployee) employee;
-    lblBaseSalary.setText(pt.getHourlyRate() + " /hr");
-}
 
-    lblTotalPay.setText(String.valueOf(employee.calculatePay()));
+    if (employee instanceof Manager) {                       // Manager pehle check hoga
+        Manager m = (Manager) employee;
+        lblBaseSalary.setText(String.format("%.2f + %.2f + %.2f",
+                m.getBaseSalary(), m.getBonus(), m.getAllowance()));
+    } else if (employee instanceof FullTimeEmployee) {
+        FullTimeEmployee ft = (FullTimeEmployee) employee;
+        lblBaseSalary.setText(String.format("%.2f + %.2f",
+                ft.getBaseSalary(), ft.getBonus()));
+    } else if (employee instanceof PartTimeEmployee) {
+        PartTimeEmployee pt = (PartTimeEmployee) employee;
+        lblBaseSalary.setText(String.format("%.2f/hr x %.1f hrs",
+                pt.getHourlyRate(), pt.getHoursWorked()));
+    }
+
+    lblTotalPay.setText(String.format("%.2f", employee.calculatePay()));
 }
 
     /**
@@ -100,7 +104,7 @@ private void loadProfile() {
 
         jLabel4.setFont(new java.awt.Font("Serif", 1, 18)); // NOI18N
         jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel4.setText("BASE SALARY:");
+        jLabel4.setText("PAY DETAILS:");
 
         jLabel5.setFont(new java.awt.Font("Serif", 1, 18)); // NOI18N
         jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -239,6 +243,8 @@ private void loadProfile() {
         //</editor-fold>
 
         /* Create and display the form */
+        java.awt.EventQueue.invokeLater(() ->
+    new EmployeeWindow(new Manager(1, "Test Manager", 80000, 5000, 3000)).setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
